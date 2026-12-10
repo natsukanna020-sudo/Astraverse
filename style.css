@@ -1,0 +1,2388 @@
+
+/* =========================================
+   ASTRAVERSE — OFFICIAL ANIME FANDOM WEBSITE
+   MASTER STYLESHEET
+   Midnight Navy / Silver / White
+========================================= */
+
+/* ROOT */
+
+:root {
+  --navy: #080e1d;
+  --navy-deep: #050916;
+  --navy-soft: #101c34;
+  --navy-card: #111d33;
+  --navy-light: #1b2b49;
+
+  --silver: #cbd5e1;
+  --silver-light: #e8eef7;
+  --silver-dark: #8292aa;
+
+  --white: #ffffff;
+  --muted: #9aa9bf;
+  --blue: #8db9ed;
+
+  --border: rgba(190, 208, 235, 0.15);
+  --border-light: rgba(220, 232, 250, 0.25);
+
+  --font-main: "Segoe UI", Arial, sans-serif;
+  --font-heading: Georgia, "Times New Roman", serif;
+
+  --container: 1240px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--navy);
+  color: var(--white);
+  font-family: var(--font-main);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--silver);
+  color: var(--navy);
+}
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  min-height: 82px;
+  padding: 0 7%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+
+  background: rgba(5, 9, 22, 0.94);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(18px);
+}
+
+.logo,
+.footer-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--white);
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.logo-symbol {
+  color: var(--blue);
+  font-size: 25px;
+}
+
+.navbar nav {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+}
+
+.navbar nav a {
+  position: relative;
+  padding: 30px 0;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  transition: color 0.3s ease;
+}
+
+.navbar nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 22px;
+  width: 0;
+  height: 1px;
+  background: var(--silver-light);
+  transition: width 0.3s ease;
+}
+
+.navbar nav a:hover {
+  color: var(--white);
+}
+
+.navbar nav a:hover::after {
+  width: 100%;
+}
+
+.nav-label {
+  color: var(--silver-dark);
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.menu-toggle {
+  display: none;
+  color: var(--white);
+  background: transparent;
+  border: 0;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+/* =========================================
+   SHARED TEXT
+========================================= */
+
+.eyebrow {
+  color: var(--blue);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.section-description {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.section-side-label {
+  color: var(--silver-dark);
+  font-size: 9px;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+/* =========================================
+   HERO
+========================================= */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 700px;
+  padding: 110px 9% 100px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+
+  background-color: #050916;
+
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(5, 9, 22, 0.82) 0%,
+      rgba(5, 9, 22, 0.57) 43%,
+      rgba(5, 9, 22, 0.20) 100%
+    ),
+    url("assets/backgrounds/home-bg.png");
+
+  background-repeat: no-repeat, no-repeat;
+  background-position: center, right center;
+  background-size: cover, 120% auto;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.2;
+
+  background-image:
+    radial-gradient(#dce9ff 0.8px, transparent 0.8px);
+
+  background-size: 45px 45px;
+
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 70%
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 670px;
+}
+
+.hero-index {
+  margin-top: 20px;
+  margin-bottom: 14px;
+  color: var(--silver-dark);
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+.hero h1 {
+  margin: 15px 0 25px;
+  color: var(--white);
+  font-family: var(--font-heading);
+  font-size: clamp(58px, 8vw, 105px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -3px;
+}
+
+.hero h1 span {
+  color: var(--blue);
+}
+
+.hero-description {
+  max-width: 510px;
+  color: #b2bfd2;
+  font-size: 14px;
+  line-height: 2;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 35px;
+}
+
+.primary-button,
+.secondary-button {
+  min-height: 49px;
+  padding: 0 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  transition: 0.3s ease;
+}
+
+.primary-button {
+  color: var(--navy);
+  background: var(--silver-light);
+}
+
+.primary-button:hover {
+  background: var(--blue);
+  transform: translateY(-3px);
+}
+
+.secondary-button {
+  color: var(--silver);
+  border: 1px solid var(--border-light);
+}
+
+.secondary-button:hover {
+  color: var(--white);
+  border-color: var(--silver);
+  background: rgba(255,255,255,0.05);
+}
+
+.hero-visual {
+  position: absolute;
+  top: 50%;
+  right: 7%;
+  width: min(43vw, 550px);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.hero-orbit {
+  position: absolute;
+  inset: 50%;
+  border: 1px solid rgba(196, 218, 247, 0.2);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.orbit-one {
+  width: 50%;
+  height: 50%;
+}
+
+.orbit-two {
+  width: 75%;
+  height: 75%;
+}
+
+.orbit-three {
+  width: 100%;
+  height: 100%;
+  border-style: dashed;
+  opacity: 0.5;
+}
+
+.hero-star {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  color: var(--silver-light);
+  font-size: 125px;
+  transform: translate(-50%, -50%);
+  text-shadow: 0 0 60px rgba(141, 185, 237, 0.65);
+}
+
+.hero-cross {
+  position: absolute;
+  top: 14%;
+  right: 17%;
+  color: var(--blue);
+  font-size: 38px;
+}
+
+.visual-caption {
+  position: absolute;
+  bottom: 9%;
+  left: 50%;
+  color: var(--silver-dark);
+  font-size: 8px;
+  letter-spacing: 3px;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.hero-side-label {
+  position: absolute;
+  top: 50%;
+  right: 2%;
+  color: var(--silver-dark);
+  font-size: 8px;
+  letter-spacing: 2px;
+  writing-mode: vertical-rl;
+}
+
+.hero-bottom {
+  position: absolute;
+  right: 9%;
+  bottom: 28px;
+  left: 9%;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  color: var(--silver-dark);
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+/* =========================================
+   INTRODUCTION
+========================================= */
+
+.intro-section {
+  position: relative;
+  min-height: 390px;
+  padding: 100px 12%;
+  display: grid;
+  grid-template-columns: 0.7fr 2fr;
+  gap: 50px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  background: #0a1224;
+}
+
+.intro-number {
+  color: var(--silver-dark);
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.intro-content {
+  max-width: 720px;
+}
+
+.intro-content h2 {
+  margin: 20px 0;
+  font-family: var(--font-heading);
+  font-size: clamp(38px, 5vw, 60px);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.intro-content h2 span {
+  color: var(--blue);
+  font-style: italic;
+}
+
+.intro-content > p:last-child {
+  max-width: 600px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 2;
+}
+
+.intro-decoration {
+  position: absolute;
+  right: 8%;
+  bottom: -75px;
+  color: rgba(180, 204, 238, 0.05);
+  font-size: 280px;
+  line-height: 1;
+}
+
+/* =========================================
+   GENERAL SECTION
+========================================= */
+
+.section {
+  padding: 105px 9%;
+}
+
+.section-heading {
+  margin-bottom: 45px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.section-heading h2 {
+  margin-top: 13px;
+  color: var(--white);
+  font-family: var(--font-heading);
+  font-size: clamp(35px, 4vw, 53px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+/* =========================================
+   CHARACTER DATABASE
+========================================= */
+
+.characters-section {
+  background: linear-gradient(
+    180deg,
+    #0c172b 0%,
+    #080e1d 100%
+  );
+}
+
+.character-tools {
+  margin-bottom: 35px;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.character-tools input,
+.character-tools select {
+  min-height: 48px;
+  padding: 0 17px;
+  color: var(--white);
+  background: #111d33;
+  border: 1px solid var(--border);
+  outline: none;
+  font-size: 12px;
+  transition: border-color 0.3s ease;
+}
+
+.character-tools input {
+  width: min(100%, 380px);
+}
+
+.character-tools select {
+  min-width: 175px;
+  cursor: pointer;
+}
+
+.character-tools input::placeholder {
+  color: #71829d;
+}
+
+.character-tools input:focus,
+.character-tools select:focus {
+  border-color: var(--blue);
+}
+
+.character-tools select option {
+  background: var(--navy);
+  color: var(--white);
+}
+
+.character-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  align-items: stretch;
+}
+
+.character-card {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, #142139, #0d172a);
+  border: 1px solid rgba(203, 213, 225, 0.13);
+  border-radius: 5px;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.character-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(203, 213, 225, 0.45);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
+}
+
+.character-card > a,
+.character-card-link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* CHARACTER IMAGE */
+
+.character-art,
+.character-image {
+  position: relative;
+  width: 100%;
+  height: 390px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #e8eef7;
+}
+
+.character-art img,
+.character-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center 20%;
+  transition: transform 0.5s ease;
+}
+
+.character-card:hover .character-art img,
+.character-card:hover .character-image img {
+  transform: scale(1.025);
+}
+
+/* CATEGORY */
+
+.character-card .category,
+.character-card .character-category {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 3;
+  padding: 7px 12px;
+  background: rgba(8, 14, 29, 0.85);
+  border: 1px solid rgba(203, 213, 225, 0.35);
+  color: #e8eef7;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* CARD INFORMATION */
+
+.character-card-content,
+.character-info,
+.character-details,
+.card-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 21px 22px 19px;
+}
+
+.character-code {
+  margin-bottom: 11px;
+  color: #8db9ed;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.character-card h3,
+.card-info h3 {
+  margin: 0 0 10px;
+  color: #f4f6fb;
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.character-card p,
+.character-tagline {
+  margin: 0 0 22px;
+  color: #9aa9bf;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* VIEW PROFILE */
+
+.character-card .view-profile,
+.card-button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 14px;
+  color: #dce5f2;
+  border-top: 1px solid rgba(203, 213, 225, 0.15);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  transition: color 0.3s ease;
+}
+
+.character-card .view-profile span,
+.card-button span {
+  color: var(--blue);
+  font-size: 17px;
+  transition: transform 0.3s ease;
+}
+
+.character-card:hover .view-profile,
+.character-card:hover .card-button {
+  color: var(--blue);
+}
+
+.character-card:hover .view-profile span,
+.character-card:hover .card-button span {
+  transform: translateX(5px);
+}
+
+/* EMPTY RESULT */
+
+.empty-message {
+  padding: 50px 15px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.empty-message[hidden] {
+  display: none;
+}
+
+/* DATABASE FOOTER */
+
+.archive-footer {
+  margin-top: 45px;
+  padding-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  color: var(--silver-dark);
+  border-top: 1px solid var(--border);
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+/* =========================================
+   STORY SECTION
+========================================= */
+
+.story-section {
+  position: relative;
+  min-height: 540px;
+  padding: 100px 12%;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at 85% 50%,
+      rgba(79, 116, 169, 0.22),
+      transparent 42%
+    ),
+    #101d35;
+
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.story-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 650px;
+}
+
+.story-label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+.story-label span {
+  color: var(--silver-dark);
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+.story-inner h2 {
+  margin: 30px 0 20px;
+  font-family: var(--font-heading);
+  font-size: clamp(42px, 6vw, 70px);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.story-inner > p {
+  max-width: 490px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 2;
+}
+
+.text-link {
+  margin-top: 30px;
+  padding-bottom: 8px;
+  display: inline-flex;
+  gap: 20px;
+  color: var(--silver-light);
+  border-bottom: 1px solid var(--silver-dark);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.text-link span {
+  color: var(--blue);
+}
+
+.story-background-mark {
+  position: absolute;
+  right: -5%;
+  bottom: -100px;
+  color: rgba(220, 233, 255, 0.035);
+  font-family: var(--font-heading);
+  font-size: clamp(130px, 24vw, 300px);
+  font-weight: bold;
+  line-height: 1;
+}
+
+.story-decoration {
+  position: absolute;
+  top: 15%;
+  right: 17%;
+  color: rgba(190, 218, 250, 0.55);
+  font-size: 110px;
+}
+
+/* =========================================
+   GALLERY
+========================================= */
+
+.gallery-section {
+  background: #080e1d;
+}
+
+.gallery-placeholder {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 20px;
+}
+
+.gallery-frame {
+  min-height: 220px;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  background: radial-gradient(circle at center, #243858, #101a2e 75%);
+  border: 1px solid var(--border);
+  transition: 0.3s ease;
+}
+
+.gallery-frame:hover {
+  border-color: var(--blue);
+  transform: translateY(-5px);
+}
+
+.gallery-frame span {
+  color: var(--silver-light);
+  font-size: 45px;
+}
+
+.gallery-frame p {
+  color: var(--silver-dark);
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.gallery-note {
+  margin-top: 20px;
+  color: var(--silver-dark);
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+/* =========================================
+   ABOUT
+========================================= */
+
+.about-section {
+  position: relative;
+  padding: 110px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(64, 103, 158, 0.2),
+      transparent 60%
+    ),
+    #0d172b;
+
+  border-top: 1px solid var(--border);
+}
+
+.about-symbol {
+  margin: 20px 0 5px;
+  color: var(--blue);
+  font-size: 45px;
+}
+
+.about-section h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(45px, 6vw, 72px);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.about-section > p:not(.eyebrow) {
+  max-width: 570px;
+  margin-top: 25px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2;
+}
+
+.about-tagline {
+  margin-top: 30px;
+  color: var(--silver-light);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 4px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+  padding: 45px 9% 20px;
+  background: #050916;
+  border-top: 1px solid var(--border);
+}
+
+.footer-main {
+  padding-bottom: 35px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 30px;
+}
+
+.footer-logo {
+  font-size: 17px;
+}
+
+.footer-description {
+  margin-top: 10px;
+  color: var(--silver-dark);
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+.footer-links a {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 1px;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: var(--white);
+}
+
+.footer-bottom {
+  padding-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  color: var(--silver-dark);
+  border-top: 1px solid var(--border);
+  font-size: 8px;
+  letter-spacing: 1.5px;
+}
+
+/* =========================================
+   CHARACTER PROFILE
+========================================= */
+
+.profile-page {
+  min-height: 70vh;
+  padding: 55px 9% 100px;
+
+  background:
+    radial-gradient(
+      ellipse at 80% 5%,
+      rgba(73, 111, 165, 0.12),
+      transparent 45%
+    ),
+    var(--navy);
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 35px;
+  color: var(--silver-dark);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  transition: color 0.3s ease;
+}
+
+.back-link:hover {
+  color: var(--white);
+}
+
+/* PROFILE HEADER */
+
+.profile-header {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(280px, 0.85fr) 1.15fr;
+  gap: 55px;
+  align-items: center;
+  padding: 35px;
+  background: linear-gradient(135deg, #142440, #0b1427);
+  border: 1px solid var(--border);
+}
+
+.profile-image {
+  position: relative;
+  min-height: 430px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  overflow: hidden;
+  background: #172945;
+}
+
+.profile-image img {
+  width: 100%;
+  height: 430px;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.profile-intro {
+  padding: 20px 0;
+}
+
+.profile-intro h1,
+.profile-header h1 {
+  margin: 15px 0;
+  color: var(--white);
+  font-family: var(--font-heading);
+  font-size: clamp(35px, 5vw, 60px);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.profile-intro p,
+.profile-header p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2;
+}
+
+.profile-intro .eyebrow {
+  color: var(--blue);
+}
+
+.profile-code {
+  color: var(--blue);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+/* PROFILE SECTIONS */
+
+.profile-information,
+.profile-section,
+.profile-details,
+.profile-story,
+.profile-personality,
+.profile-relationships,
+.profile-gallery {
+  margin-top: 35px;
+  padding: 35px;
+  background: #0f1a2e;
+  border: 1px solid var(--border);
+}
+
+.profile-information h2,
+.profile-section h2,
+.profile-details h2,
+.profile-story h2,
+.profile-personality h2,
+.profile-relationships h2,
+.profile-gallery h2 {
+  margin-bottom: 22px;
+  color: var(--white);
+  font-family: var(--font-heading);
+  font-size: 30px;
+  font-weight: 400;
+}
+
+.profile-information p,
+.profile-section p,
+.profile-details p,
+.profile-story p,
+.profile-personality p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2;
+}
+
+/* INFORMATION */
+
+.profile-information > div,
+.profile-information .info-grid,
+.profile-details .info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.profile-information .info-item,
+.profile-details .info-item {
+  padding: 15px;
+  background: rgba(255,255,255,0.025);
+  border: 1px solid var(--border);
+}
+
+.profile-information strong,
+.profile-details strong {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--silver-dark);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* PROFILE NAVIGATION */
+
+.profile-nav {
+  position: sticky;
+  top: 82px;
+  z-index: 20;
+  margin-top: 35px;
+  padding: 17px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  background: rgba(7, 13, 27, 0.95);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(15px);
+}
+
+.profile-nav a {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  transition: color 0.3s ease;
+}
+
+.profile-nav a:hover {
+  color: var(--blue);
+}
+
+/* PERSONALITY */
+
+.personality-tags,
+.profile-tags,
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.personality-tags span,
+.profile-tags span,
+.tag-list span {
+  padding: 8px 13px;
+  color: var(--silver);
+  background: #172642;
+  border: 1px solid var(--border);
+  font-size: 10px;
+}
+
+/* RELATIONSHIPS */
+
+.relationships-grid,
+.relationship-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.relationship-card {
+  padding: 20px;
+  background: #14223b;
+  border: 1px solid var(--border);
+}
+
+.relationship-card h3 {
+  margin-bottom: 8px;
+  color: var(--silver-light);
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.relationship-card p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* PROFILE GALLERY */
+
+.profile-gallery-grid,
+.profile-gallery .gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.profile-gallery img,
+.profile-gallery-grid img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  background: var(--navy-soft);
+  border: 1px solid var(--border);
+}
+
+/* CHARACTER SWITCHER */
+
+.character-switcher {
+  margin-top: 35px;
+  padding: 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  background: #101c32;
+  border: 1px solid var(--border);
+}
+
+.character-switcher a {
+  color: var(--silver);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  transition: color 0.3s ease;
+}
+
+.character-switcher a:hover {
+  color: var(--blue);
+}
+
+.profile-page + footer {
+  margin-top: 0;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1050px) {
+  .navbar {
+    padding: 0 5%;
+  }
+
+  .navbar nav {
+    gap: 20px;
+  }
+
+  .nav-label {
+    display: none;
+  }
+
+  .hero {
+    padding-left: 7%;
+    padding-right: 7%;
+  }
+
+  .hero-visual {
+    right: 3%;
+    opacity: 0.65;
+  }
+
+  .section {
+    padding: 85px 6%;
+  }
+
+  .character-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .profile-page {
+    padding-left: 6%;
+    padding-right: 6%;
+  }
+
+  .profile-header {
+    gap: 30px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+  .navbar {
+    min-height: 70px;
+    padding: 0 6%;
+  }
+
+  .logo {
+    font-size: 16px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .navbar nav {
+    position: absolute;
+    top: 70px;
+    right: 0;
+    left: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 10px 6% 20px;
+    background: #080e1d;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .navbar nav.active {
+    display: flex;
+  }
+
+  .navbar nav a {
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .navbar nav a::after {
+    display: none;
+  }
+
+  .hero {
+    min-height: 670px;
+    padding: 90px 7% 100px;
+    align-items: flex-start;
+  }
+
+  .hero-content {
+    padding-top: 30px;
+  }
+
+  .hero h1 {
+    font-size: clamp(55px, 15vw, 82px);
+  }
+
+  .hero-description {
+    font-size: 13px;
+  }
+
+  .hero-visual {
+    top: auto;
+    right: -15%;
+    bottom: 55px;
+    width: 70vw;
+    opacity: 0.25;
+    transform: none;
+  }
+
+  .hero-star {
+    font-size: 90px;
+  }
+
+  .hero-side-label {
+    display: none;
+  }
+
+  .hero-bottom {
+    right: 7%;
+    left: 7%;
+    bottom: 18px;
+  }
+
+  .hero-bottom span:nth-child(2) {
+    display: none;
+  }
+
+  .intro-section {
+    min-height: auto;
+    padding: 70px 7%;
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .intro-content h2 {
+    font-size: 42px;
+  }
+
+  .section {
+    padding: 75px 6%;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .section-heading h2 {
+    font-size: 38px;
+  }
+
+  .character-tools {
+    flex-direction: column;
+  }
+
+  .character-tools input,
+  .character-tools select {
+    width: 100%;
+  }
+
+  .character-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .character-art,
+  .character-image {
+    height: 270px;
+  }
+
+  .character-card-content,
+  .character-info,
+  .character-details,
+  .card-info {
+    padding: 14px;
+  }
+
+  .character-card h3,
+  .card-info h3 {
+    font-size: 17px;
+  }
+
+  .character-card p,
+  .character-tagline {
+    font-size: 10px;
+  }
+
+  .character-card .view-profile,
+  .card-button {
+    font-size: 8px;
+  }
+
+  .character-code {
+    font-size: 9px;
+  }
+
+  .character-category {
+    top: 10px;
+    left: 10px;
+    padding: 5px 8px;
+    font-size: 8px;
+  }
+
+  .archive-footer {
+    flex-direction: column;
+  }
+
+  .story-section {
+    min-height: 480px;
+    padding: 75px 7%;
+  }
+
+  .story-inner h2 {
+    font-size: 45px;
+  }
+
+  .story-decoration {
+    right: 7%;
+    font-size: 75px;
+    opacity: 0.5;
+  }
+
+  .gallery-placeholder {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .gallery-frame {
+    min-height: 160px;
+    padding: 15px;
+  }
+
+  .gallery-frame:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .about-section {
+    padding: 85px 7%;
+  }
+
+  .footer-main {
+    flex-direction: column;
+  }
+
+  .footer-links {
+    gap: 18px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* PROFILE MOBILE */
+
+  .profile-page {
+    padding: 35px 5% 70px;
+  }
+
+  .profile-header {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 17px;
+  }
+
+  .profile-image {
+    min-height: 350px;
+  }
+
+  .profile-image img {
+    height: 350px;
+  }
+
+  .profile-intro {
+    padding: 10px 0;
+  }
+
+  .profile-intro h1,
+  .profile-header h1 {
+    font-size: 40px;
+  }
+
+  .profile-information,
+  .profile-section,
+  .profile-details,
+  .profile-story,
+  .profile-personality,
+  .profile-relationships,
+  .profile-gallery {
+    padding: 22px;
+  }
+
+  .profile-nav {
+    top: 70px;
+    gap: 15px;
+  }
+
+  .profile-information > div,
+  .profile-information .info-grid,
+  .profile-details .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .relationships-grid,
+  .relationship-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-gallery-grid,
+  .profile-gallery .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .profile-gallery img,
+  .profile-gallery-grid img {
+    height: 180px;
+  }
+
+  .character-switcher {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 390px) {
+  .character-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .character-art,
+  .character-image {
+    height: 330px;
+  }
+
+  .hero-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .primary-button,
+  .secondary-button {
+    width: 100%;
+  }
+}
+
+/* =====================================
+   ASTRAVERSE — CHARACTER IMAGE FINAL
+===================================== */
+
+.character-grid .character-card .character-art,
+.character-grid .character-card .character-image {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 1 / 1 !important;
+  overflow: hidden !important;
+  display: block !important;
+  background: #e8eef7 !important;
+}
+
+.character-grid .character-card .character-art img,
+.character-grid .character-card .character-image img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  transition: transform 0.5s ease;
+}
+
+.character-grid .character-card:hover .character-art img,
+.character-grid .character-card:hover .character-image img {
+  transform: scale(1.02);
+}
+
+/* =====================================
+   ASTRAVERSE — CHARACTER IMAGE SIZE
+   Match Reference Layout
+===================================== */
+
+.character-grid .character-card .character-art,
+.character-grid .character-card .character-image {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 0.967 / 1 !important;
+  overflow: hidden !important;
+  display: block !important;
+  background: #e8eef7 !important;
+}
+
+.character-grid .character-card .character-art img,
+.character-grid .character-card .character-image img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: cover !important;
+  object-position: center 3% !important;
+  display: block !important;
+}
+
+@media (max-width: 700px) {
+  .character-grid .character-card .character-art,
+  .character-grid .character-card .character-image {
+    aspect-ratio: 0.85 / 1 !important;
+  }
+}
+
+/* =====================================
+   ASTRAVERSE — PREMIUM CHARACTER CARD
+===================================== */
+
+.character-card {
+  background: linear-gradient(
+    145deg,
+    #15243d 0%,
+    #0c1629 100%
+  );
+  border: 1px solid rgba(203, 213, 225, 0.18);
+  border-radius: 6px;
+  transition: transform 0.35s ease,
+              border-color 0.35s ease,
+              box-shadow 0.35s ease;
+}
+
+.character-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(141, 185, 237, 0.6);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.character-card-content,
+.character-info,
+.character-details,
+.card-info {
+  padding: 24px;
+}
+
+.character-code {
+  color: #8db9ed;
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+}
+
+.character-card h3,
+.card-info h3 {
+  color: #f4f6fb;
+  font-family: Georgia, serif;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.4;
+  transition: color 0.3s ease;
+}
+
+.character-card:hover h3,
+.card-info:hover h3 {
+  color: #a9cef5;
+}
+
+.character-card p,
+.character-tagline {
+  color: #a5b2c6;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.character-card .view-profile,
+.card-button {
+  margin-top: auto;
+  padding-top: 17px;
+  border-top: 1px solid rgba(203, 213, 225, 0.2);
+  color: #dce5f2;
+  letter-spacing: 2px;
+}
+
+.character-card .view-profile span,
+.card-button span {
+  color: #8db9ed;
+}
+
+/* =====================================
+   ASTRAVERSE — CATEGORY LABEL
+===================================== */
+
+.character-card .category,
+.character-card .character-category {
+  padding: 8px 13px;
+  color: #e8eef7;
+  background: rgba(5, 9, 22, 0.88);
+  border: 1px solid rgba(203, 213, 225, 0.4);
+  border-radius: 2px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+}
+
+/* =====================================
+   ASTRAVERSE — CHARACTER HOVER EFFECT
+===================================== */
+
+.character-card .character-art,
+.character-card .character-image {
+  overflow: hidden;
+}
+
+.character-card .character-art img,
+.character-card .character-image img {
+  transition: transform 0.6s ease;
+}
+
+.character-card:hover .character-art img,
+.character-card:hover .character-image img {
+  transform: scale(1.045);
+}
+
+.character-card {
+  transition: transform 0.35s ease,
+              border-color 0.35s ease,
+              box-shadow 0.35s ease;
+}
+
+/* =====================================
+   ASTRAVERSE — SECTION HEADING
+===================================== */
+
+.characters-section .section-heading {
+  position: relative;
+  padding-bottom: 25px;
+  border-bottom: 1px solid rgba(203, 213, 225, 0.2);
+}
+
+.characters-section .section-heading h2 {
+  letter-spacing: 0.5px;
+}
+
+.characters-section .section-heading .eyebrow {
+  letter-spacing: 3px;
+  color: #8db9ed;
+}
+
+.characters-section .section-heading .section-description {
+  max-width: 500px;
+  line-height: 1.9;
+}
+
+/* =====================================
+   ASTRAVERSE — PROFILE HEADER
+===================================== */
+
+.profile-header {
+  background:
+    radial-gradient(
+      circle at 15% 50%,
+      rgba(141, 185, 237, 0.12),
+      transparent 45%
+    ),
+    linear-gradient(135deg, #172945, #0a1428);
+  border: 1px solid rgba(203, 213, 225, 0.2);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+}
+
+.profile-intro h1,
+.profile-header h1 {
+  letter-spacing: -1px;
+}
+
+.profile-code {
+  display: inline-block;
+  padding: 7px 12px;
+  background: rgba(141, 185, 237, 0.08);
+  border-left: 2px solid #8db9ed;
+  letter-spacing: 2px;
+}
+
+.profile-image {
+  border: 1px solid rgba(203, 213, 225, 0.2);
+  background: linear-gradient(160deg, #243957, #101b30);
+}
+
+/* =====================================
+   ASTRAVERSE — PROFILE NAVIGATION
+===================================== */
+
+.profile-nav {
+  padding: 19px 24px;
+  background: rgba(8, 14, 29, 0.96);
+  border: 1px solid rgba(203, 213, 225, 0.2);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.profile-nav a {
+  position: relative;
+  padding: 5px 0;
+  color: #a5b2c6;
+  transition: color 0.3s ease;
+}
+
+.profile-nav a::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #8db9ed;
+  transition: width 0.3s ease;
+}
+
+.profile-nav a:hover {
+  color: #ffffff;
+}
+
+.profile-nav a:hover::after {
+  width: 100%;
+}
+/* GALLERY IMAGE FIX */
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.gallery-item {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #101c34;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center top;
+}
+
+@media (max-width: 700px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* =========================================
+   ASTRAVERSE — FOOTER REFINEMENT
+========================================= */
+
+footer {
+  position: relative;
+  padding: 55px 8% 25px;
+  background: #050916;
+  border-top: 1px solid rgba(203, 213, 225, 0.18);
+}
+
+.footer-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+  padding-bottom: 45px;
+}
+
+.footer-logo {
+  display: inline-block;
+  color: #ffffff;
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-decoration: none;
+}
+
+.footer-description {
+  margin-top: 12px;
+  color: #8998b3;
+  font-size: 10px;
+  letter-spacing: 2.5px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+.footer-links a {
+  color: #aab7cc;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: #ffffff;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(203, 213, 225, 0.12);
+  color: #71809a;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+@media (max-width: 700px) {
+  .footer-main {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 30px;
+  }
+
+  .footer-links {
+    gap: 18px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+/* =========================================
+   ASTRAVERSE — MINIMAL HERO
+========================================= */
+
+.hero {
+  min-height: 680px;
+  padding: 120px 9% 110px;
+  display: flex;
+  align-items: center;
+  background-position: center, right center;
+  background-size: cover, 110% auto;
+}
+
+.hero::before {
+  display: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 650px;
+}
+
+.hero h1 {
+  margin: 22px 0 10px;
+  font-size: clamp(48px, 7vw, 92px);
+  line-height: 1.05;
+  letter-spacing: -3px;
+}
+
+.hero-tagline {
+  margin-bottom: 24px;
+  color: var(--silver-light);
+  font-size: 17px;
+  letter-spacing: 3px;
+}
+
+.hero-description {
+  max-width: 440px;
+  font-size: 14px;
+  line-height: 2;
+}
+
+.hero-actions {
+  margin-top: 30px;
+}
+
+@media (max-width: 700px) {
+  .hero {
+    min-height: 620px;
+    padding: 100px 7%;
+    background-position: center, 65% center;
+    background-size: cover, auto 100%;
+  }
+
+  .hero h1 {
+    font-size: clamp(42px, 11vw, 65px);
+    letter-spacing: -2px;
+  }
+
+  .hero-tagline {
+    font-size: 14px;
+  }
+}
+/* =========================================
+   ASTRAVERSE — TRANSPARENT NAVBAR
+========================================= */
+
+.navbar {
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 1000;
+
+  background: rgba(5, 9, 22, 0.28) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  border-bottom: 1px solid rgba(203, 213, 225, 0.16);
+  box-shadow: none;
+}
+/* =========================================
+   ASTRAVERSE — HERO LIGHTING
+========================================= */
+
+.hero::before {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(5, 9, 22, 0.48) 0%,
+      rgba(5, 9, 22, 0.25) 38%,
+      transparent 75%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(5, 9, 22, 0.25),
+      transparent 35%
+    );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+/* =========================================
+   ASTRAVERSE — CHARACTER CARD REFINEMENT
+========================================= */
+
+.character-grid .character-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(190, 210, 240, 0.18);
+  border-radius: 10px;
+  background: linear-gradient(
+    180deg,
+    #111d33 0%,
+    #0a1427 100%
+  );
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.character-grid .character-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(170, 205, 255, 0.55);
+  box-shadow: 0 16px 35px rgba(0, 0, 0, 0.3);
+}
+
+.character-grid .character-card img {
+  transition: transform 0.6s ease;
+}
+
+.character-grid .character-card:hover img {
+  transform: scale(1.035);
+}
+/* =========================================
+   ASTRAVERSE — CHARACTER PROFILE REFINEMENT
+========================================= */
+
+.profile-page {
+  width: min(1200px, 90%);
+  margin: 0 auto;
+  padding: 55px 0 100px;
+}
+
+/* BACK BUTTON */
+
+.profile-page .back-link {
+  display: inline-block;
+  margin-bottom: 30px;
+  color: #aebed8;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.profile-page .back-link:hover {
+  color: #ffffff;
+}
+
+/* PROFILE HEADER */
+
+.profile-header {
+  display: grid;
+  grid-template-columns: minmax(250px, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: 45px;
+  padding: 35px;
+  margin-bottom: 35px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(26, 43, 72, 0.95),
+      rgba(8, 14, 29, 0.98)
+    );
+
+  border: 1px solid rgba(190, 210, 240, 0.2);
+  border-radius: 12px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.profile-image {
+  overflow: hidden;
+  border: 1px solid rgba(190, 210, 240, 0.25);
+  border-radius: 8px;
+  background: #101c34;
+}
+
+.profile-image img {
+  display: block;
+  width: 100%;
+  max-height: 580px;
+  object-fit: contain;
+  transition: transform 0.5s ease;
+}
+
+.profile-image:hover img {
+  transform: scale(1.025);
+}
+
+/* PROFILE INTRO */
+
+.profile-intro h1 {
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 15px 0;
+}
+
+.profile-intro p {
+  color: #aebed8;
+  line-height: 1.9;
+}
+
+/* PROFILE NAVIGATION */
+
+.profile-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 30px 0;
+  padding: 15px 0;
+  border-top: 1px solid rgba(190, 210, 240, 0.15);
+  border-bottom: 1px solid rgba(190, 210, 240, 0.15);
+}
+
+.profile-nav a {
+  color: #aebed8;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.profile-nav a:hover {
+  color: #ffffff;
+}
+
+/* PROFILE CONTENT SECTIONS */
+
+.profile-information,
+.profile-description,
+.profile-details,
+.profile-personality,
+.profile-story,
+.profile-relationships,
+.profile-gallery {
+  margin-top: 25px;
+  padding: 28px;
+  background: rgba(16, 28, 52, 0.72);
+  border: 1px solid rgba(190, 210, 240, 0.14);
+  border-radius: 10px;
+}
+
+.profile-information h2,
+.profile-description h2,
+.profile-details h2,
+.profile-personality h2,
+.profile-story h2,
+.profile-relationships h2,
+.profile-gallery h2 {
+  margin-bottom: 20px;
+  color: #e7edf8;
+  font-family: var(--font-heading);
+  font-weight: 400;
+}
+
+.profile-information p,
+.profile-description p,
+.profile-details p,
+.profile-personality p,
+.profile-story p,
+.profile-relationships p {
+  color: #aebed8;
+  line-height: 1.9;
+}
+
+/* PROFILE GALLERY */
+
+.profile-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.profile-gallery-grid img {
+  display: block;
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border: 1px solid rgba(190, 210, 240, 0.2);
+  border-radius: 8px;
+  transition: transform 0.35s ease;
+}
+
+.profile-gallery-grid img:hover {
+  transform: translateY(-5px);
+}
+
+/* CHARACTER SWITCHER */
+
+.character-switcher {
+  margin-top: 35px;
+  padding: 25px;
+  border-top: 1px solid rgba(190, 210, 240, 0.2);
+}
+
+/* MOBILE */
+
+@media (max-width: 750px) {
+  .profile-header {
+    grid-template-columns: 1fr;
+    padding: 20px;
+    gap: 25px;
+  }
+
+  .profile-image img {
+    max-height: 500px;
+  }
+
+  .profile-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .profile-information,
+  .profile-description,
+  .profile-details,
+  .profile-personality,
+  .profile-story,
+  .profile-relationships,
+  .profile-gallery {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 450px) {
+  .profile-gallery-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* =========================================
+   ASTRAVERSE — SEARCH & FILTER
+========================================= */
+
+#characterSearch,
+#characterFilter {
+  min-height: 48px;
+  padding: 0 18px;
+
+  color: #e8eef8;
+  background: linear-gradient(
+    135deg,
+    #111d33,
+    #0b1428
+  );
+
+  border: 1px solid rgba(190, 210, 240, 0.2);
+  border-radius: 6px;
+
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+#characterSearch {
+  width: min(100%, 360px);
+}
+
+#characterFilter {
+  min-width: 180px;
+  cursor: pointer;
+}
+
+#characterSearch::placeholder {
+  color: #8292ad;
+}
+
+#characterSearch:focus,
+#characterFilter:focus {
+  border-color: #9ebce5;
+  box-shadow: 0 0 15px rgba(130, 170, 225, 0.12);
+}
+
+#characterFilter option {
+  color: #e8eef8;
+  background: #101c34;
+}
